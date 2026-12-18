@@ -1,0 +1,22 @@
+name: Validate Vela source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest JSON
+        run: node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('src/manifest.json','utf8')); if(!m.package || !m.router || !m.router.pages || !m.router.pages.Index) process.exit(1);"
+      - name: Check required Vela files
+        run: |
+          test -s src/app.ux
+          test -s src/pages/index/index.ux
+          grep -q '<template>' src/pages/index/index.ux
+          grep -q '<style>' src/pages/index/index.ux
+          grep -q '<script>' src/pages/index/index.ux
