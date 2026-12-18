@@ -1,0 +1,66 @@
+name: Build signed WristTok RPK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build signed Vela release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Xiaomi AIoT toolkit
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare signing files from GitHub Secrets
+        env:
+          VELA_PRIVATE_PEM: ${{ secrets.VELA_PRIVATE_PEM }}
+          VELA_CERTIFICATE_PEM: ${{ secrets.VELA_CERTIFICATE_PEM }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${VELA_PRIVATE_PEM}" || -z "${VELA_CERTIFICATE_PEM}" ]]; then
+            echo "::error::Add VELA_PRIVATE_PEM and VELA_CERTIFICATE_PEM in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          mkdir -p sign
+          umask 077
+          printf '%s' "${VELA_PRIVATE_PEM}" > sign/private.pem
+          printf '%s' "${VELA_CERTIFICATE_PEM}" > sign/certificate.pem
+          test -s sign/private.pem
+          test -s sign/certificate.pem
+
+      - name: Build production RPK
+        run: npm run release
+
+      - name: Verify RPK output exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          find dist -maxdepth 1 -type f -name '*.rpk' -print -quit | grep -q .
+          echo "RPK output found."
+
+      - name: Upload signed RPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WristTok-release-rpk
+          path: dist/*.rpk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove signing material from runner
+        if: always()
+        run: rm -rf sign
