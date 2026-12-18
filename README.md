@@ -1,30 +1,25 @@
 # WristTok
 
-WristTok is a research-stage project targeting **Xiaomi Watch S4 41 mm**.
+WristTok is a Xiaomi Vela JS application prototype with a 466 × 466 round-watch feed UI.
 
-## Compatibility gate
+## Implemented
 
-A sideloadable RPK has **not** been established for the 41 mm model. Xiaomi's public Vela documentation describes RPK packaging and lists a device called "Xiaomi Watch S4", but its screen table identifies that Vela target as a 1.43-inch, 466×466 device. Xiaomi's official Watch S4 41 mm specification identifies a 1.32-inch, 466×466 display and HyperOS 3. Xiaomi's Watch S4 FAQ also says third-party apps are not supported.
+- Vela project structure and manifest
+- Swipe-based demo feed navigation
+- Like toggle, pause-state control, and sample comments panel
+- GitHub Actions source validation (manifest JSON and required UX files)
 
-These are materially different facts; support for the Vela "Watch S4" target must not be assumed to include the 41 mm model.
+See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for what works and what is deliberately not claimed.
 
-**Therefore this repository does not currently claim to build an installable WristTok RPK for Watch S4 41 mm.** No APK or renamed ZIP will be presented as an RPK.
+## Important compatibility and media limits
 
-## Research
+This repository does **not** yet claim to be an installable or tested application for Xiaomi Watch S4 41 mm. Xiaomi's public Vela documentation has device support information for a product called "Xiaomi Watch S4", but the 41 mm model must not be assumed equivalent to that Vela target without model-specific confirmation.
 
-See [docs/RESEARCH.md](docs/RESEARCH.md) for primary-source findings, known blockers, and the evidence required before implementation.
+The current media surface is a labelled placeholder. It does not play video. The official Vela pages consulted document network fetch (including temporary file URIs) and audio playback, but do not establish a video playback component/API for this target model.
 
-## Current status
+No RPK has been generated, no signing key is committed, and the GitHub Actions workflow validates source only. It does not compile or sign an RPK.
 
-- [x] Confirm official 41 mm display and OS specification
-- [x] Identify Xiaomi Vela RPK packaging/signing documentation
-- [x] Identify official third-party-app limitation in Xiaomi's Watch S4 FAQ
-- [x] Identify the difference between the Vela Watch S4 target and the 41 mm model
-- [ ] Obtain Xiaomi confirmation that Watch S4 41 mm accepts third-party Vela RPK apps
-- [ ] Obtain the matching device SDK/runtime and supported media API documentation
-- [ ] Verify installation and playback on the actual 41 mm watch
-- [ ] Implement and enable a release workflow only after the above gates pass
+## Documentation
 
-## Why no fake build workflow?
-
-The public documentation describes packaging in AIoT-IDE, but does not establish a supported, reproducible headless GitHub Actions toolchain for the 41 mm watch. CI must not produce an artifact labelled "compatible RPK" until that toolchain and target compatibility are proven.
+- [Research and compatibility evidence](docs/RESEARCH.md)
+- [Implementation status and known limitations](docs/IMPLEMENTATION_STATUS.md)
