@@ -1,0 +1,24 @@
+{
+  "package": "com.xiaomi.wristtok",
+  "name": "WristTok",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minAPILevel": 1,
+  "deviceTypeList": ["watch"],
+  "features": [
+    { "name": "system.fetch" }
+  ],
+  "config": {
+    "logLevel": "info",
+    "designWidth": 466
+  },
+  "router": {
+    "entry": "Index",
+    "pages": {
+      "Index": {
+        "component": "index",
+        "path": "/"
+      }
+    }
+  }
+}
