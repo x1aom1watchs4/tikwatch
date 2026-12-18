@@ -1,0 +1,286 @@
+<template>
+  <div class="page">
+    <div class="topbar">
+      <text class="brand">WristTok</text>
+      <text class="counter">{{ current + 1 }} / {{ videos.length }}</text>
+    </div>
+
+    <div class="feed"
+      ontouchstart="onTouchStart"
+      ontouchend="onTouchEnd"
+      onclick="onFeedTap">
+      <div class="media">
+        <div class="media-placeholder">
+          <text class="play-symbol">{{ paused ? '▶' : 'Ⅱ' }}</text>
+          <text class="media-title">{{ videos[current].title }}</text>
+          <text class="media-note">VIDEO PLAYER NOT CONNECTED</text>
+        </div>
+      </div>
+      <div class="details">
+        <text class="creator">{{ videos[current].creator }}</text>
+        <text class="caption">{{ videos[current].caption }}</text>
+      </div>
+      <div class="actions">
+        <div class="action" onclick="toggleLike">
+          <text class="action-icon">{{ liked ? '♥' : '♡' }}</text>
+          <text class="action-label">{{ liked ? 'Liked' : 'Like' }}</text>
+        </div>
+        <div class="action" onclick="toggleComments">
+          <text class="action-icon">☰</text>
+          <text class="action-label">Comments</text>
+        </div>
+        <div class="action" onclick="togglePause">
+          <text class="action-icon">{{ paused ? '▶' : 'Ⅱ' }}</text>
+          <text class="action-label">{{ paused ? 'Play' : 'Pause' }}</text>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <text class="hint">Swipe ↑ / ↓ to change clip</text>
+      <div class="nav">
+        <text class="nav-button" onclick="previousVideo">‹ PREV</text>
+        <text class="nav-button" onclick="nextVideo">NEXT ›</text>
+      </div>
+    </div>
+
+    <div class="comments" if="{{ commentsOpen }}">
+      <div class="comments-head">
+        <text class="comments-title">Comments</text>
+        <text class="close" onclick="toggleComments">×</text>
+      </div>
+      <text class="comment">{{ videos[current].comment }}</text>
+      <text class="comment-note">Demo comment · local preview</text>
+    </div>
+  </div>
+</template>
+
+<style>
+.page {
+  width: 466px;
+  height: 466px;
+  background-color: #08090d;
+  flex-direction: column;
+  color: #ffffff;
+}
+.topbar {
+  height: 48px;
+  width: 100%;
+  padding-left: 22px;
+  padding-right: 22px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.counter {
+  font-size: 15px;
+  color: #aeb2c0;
+}
+.feed {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.media {
+  flex: 1;
+  width: 100%;
+  border-radius: 22px;
+  background-color: #202638;
+  justify-content: center;
+  align-items: center;
+}
+.media-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background-color: #202638;
+  justify-content: center;
+  align-items: center;
+}
+.play-symbol {
+  font-size: 42px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+.media-title {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+.media-note {
+  font-size: 11px;
+  color: #ff8eac;
+  margin-top: 12px;
+}
+.details {
+  position: absolute;
+  left: 30px;
+  bottom: 17px;
+  width: 290px;
+}
+.creator {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.caption {
+  font-size: 13px;
+  color: #e2e4ea;
+  margin-top: 5px;
+}
+.actions {
+  position: absolute;
+  right: 25px;
+  bottom: 14px;
+  width: 70px;
+  flex-direction: column;
+  align-items: center;
+}
+.action {
+  width: 66px;
+  height: 57px;
+  justify-content: center;
+  align-items: center;
+}
+.action-icon {
+  font-size: 23px;
+  color: #ffffff;
+}
+.action-label {
+  font-size: 10px;
+  color: #ffffff;
+  margin-top: 1px;
+}
+.bottom {
+  height: 58px;
+  padding-left: 20px;
+  padding-right: 20px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.hint {
+  font-size: 11px;
+  color: #8d93a5;
+}
+.nav {
+  flex-direction: row;
+}
+.nav-button {
+  font-size: 12px;
+  color: #ffffff;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.comments {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 58px;
+  height: 155px;
+  border-radius: 16px;
+  padding: 14px;
+  background-color: #242938;
+  flex-direction: column;
+}
+.comments-head {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.comments-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.close {
+  font-size: 24px;
+  color: #ffffff;
+}
+.comment {
+  font-size: 14px;
+  color: #ffffff;
+}
+.comment-note {
+  font-size: 11px;
+  color: #aeb2c0;
+  margin-top: 8px;
+}
+</style>
+
+<script>
+export default {
+  private: {
+    current: 0,
+    paused: false,
+    liked: false,
+    commentsOpen: false,
+    touchStartY: 0,
+    videos: [
+      {
+        title: 'Welcome to WristTok',
+        creator: '@wristtok',
+        caption: 'Short-form feed prototype for a round watch display.',
+        comment: 'The feed interface is working. Video playback is not wired yet.'
+      },
+      {
+        title: 'Explore the next clip',
+        creator: '@demo_creator',
+        caption: 'Swipe vertically or use PREV / NEXT.',
+        comment: 'This is sample content for the UI preview.'
+      },
+      {
+        title: 'Built for 466 × 466',
+        creator: '@watch_lab',
+        caption: 'Compact controls designed for Xiaomi Watch S4 41 mm.',
+        comment: 'Real-device layout testing is still required.'
+      }
+    ]
+  },
+  onTouchStart(event) {
+    if (event && event.touches && event.touches.length) {
+      this.touchStartY = event.touches[0].clientY
+    }
+  },
+  onTouchEnd(event) {
+    if (!event || !event.changedTouches || !event.changedTouches.length) return
+    const endY = event.changedTouches[0].clientY
+    const delta = endY - this.touchStartY
+    if (Math.abs(delta) < 35) return
+    if (delta < 0) this.nextVideo()
+    else this.previousVideo()
+  },
+  onFeedTap() {
+    this.paused = !this.paused
+  },
+  togglePause() {
+    this.paused = !this.paused
+  },
+  toggleLike() {
+    this.liked = !this.liked
+  },
+  toggleComments() {
+    this.commentsOpen = !this.commentsOpen
+  },
+  nextVideo() {
+    this.current = (this.current + 1) % this.videos.length
+    this.liked = false
+    this.paused = false
+  },
+  previousVideo() {
+    this.current = (this.current + this.videos.length - 1) % this.videos.length
+    this.liked = false
+    this.paused = false
+  }
+}
+</script>
