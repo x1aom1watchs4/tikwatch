@@ -1,4 +1,4 @@
-name: Validate Vela source
+name: Validate Vela source and build
 
 on:
   push:
@@ -11,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
       - name: Validate manifest JSON
         run: node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('src/manifest.json','utf8')); if(!m.package || !m.router || !m.router.pages || !m.router.pages.Index) process.exit(1);"
       - name: Check required Vela files
@@ -20,3 +25,7 @@ jobs:
           grep -q '<template>' src/pages/index/index.ux
           grep -q '<style>' src/pages/index/index.ux
           grep -q '<script>' src/pages/index/index.ux
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run actual Vela build
+        run: npm run build
