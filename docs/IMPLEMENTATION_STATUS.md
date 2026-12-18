@@ -2,9 +2,9 @@
 
 ## Implemented in source
 - Xiaomi Vela JS application structure: `src/manifest.json`, `src/app.ux`, and page UX file.
-- Round 466 x 466 reference layout.
-- Vertical swipe navigation using documented common `touchstart` / `touchend` events.
-- Previous/next controls, local like toggle, pause-state UI, and a sample comments panel.
+- TikTok-inspired watch feed layout for the 466 x 466 reference display: top Following / For You tabs, full-screen clip stage, right-side creator/action rail, creator caption and sound row, progress indicator, and five-item bottom navigation.
+- Vertical swipe navigation using touch start/end events.
+- Local like, favorite, pause-state, and sample comments UI.
 - Three clearly labelled demo feed entries.
 - Pinned `aiot-toolkit@2.0.5` dependency and npm scripts for `aiot build` / `aiot release`.
 - GitHub Actions workflow `.github/workflows/release-rpk.yml` that creates Vela signing files from repository secrets, runs the official `aiot release` command, checks for an RPK output, and uploads it as a workflow artifact.
@@ -21,10 +21,11 @@ Create the pair using AIoT-IDE's Publish/signature flow or the OpenSSL command i
 After both secrets are saved, push to `main` or run **Actions → Build signed WristTok RPK → Run workflow**. Download the `WristTok-release-rpk` artifact from the completed workflow run. The workflow currently runs `npm install` and `npm run release` using `aiot-toolkit@2.0.5`.
 
 ## Deliberate limitations
-- The workflow is committed but has not yet been executed in GitHub Actions. Therefore no signed RPK artifact has been generated or verified yet.
-- This is currently a feed UI prototype, not a playable video client. The official Vela documentation located for this implementation documents network fetch and audio playback through `@system.audio`, but does not establish a native video playback component/API for the target watch.
+- The feed is a visual and interaction prototype; it is not yet a playable video client. The central stage currently shows a stylized placeholder, not a video stream.
+- The official Vela documentation located for this implementation documents network fetch and audio playback through `@system.audio`, but does not establish a native video playback component/API for the target watch.
 - The sample clips/comments are local demo data, not TikTok content or live comments.
 - TikTok's public Display API is not a public For You feed API. No unsupported endpoint or scraped feed is included.
+- The signing workflow is committed, but no successful Actions run or signed RPK artifact has been verified yet.
 - No private signing key or certificate is included in the repository.
 
 ## Documentation references
