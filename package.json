@@ -1,0 +1,13 @@
+{
+  "name": "wristtok",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WristTok Xiaomi Vela JS application",
+  "scripts": {
+    "build": "aiot build",
+    "release": "aiot release"
+  },
+  "devDependencies": {
+    "aiot-toolkit": "2.0.5"
+  }
+}
